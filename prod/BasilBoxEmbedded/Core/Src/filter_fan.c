@@ -19,7 +19,7 @@
 #define _FILTER_FAN_DEFAULT_SETTINGS		{ { filterFan_lvl1, 5 * 60 }, { filterFan_off, 115 * 60 } }
 
 void _filterFan_checkCounterCallback(void);
-void _filterFan_counterCallback(void);
+void _filterFan_counterCallback(void* context);
 void _filterFan_startInterval(filterFan_interval_t interval);
 void _filterFan_restart(void);
 void _filterFan_start(void);
@@ -86,7 +86,7 @@ void _filterFan_checkCounterCallback(void)
 	}
 }
 
-void _filterFan_counterCallback(void)
+void _filterFan_counterCallback(void* context)
 {
 	filterFan_gotCounterCallback = true;
 }
@@ -107,7 +107,7 @@ void _filterFan_start(void)
 {
 	counter_initialize(&filterFan_counter);
 	counter_setAutoReload(&filterFan_counter, false);
-	counter_setCallback(&filterFan_counter, _filterFan_counterCallback);
+	counter_setCallback(&filterFan_counter, _filterFan_counterCallback, NULL);
 	
 	filterFan_isOffInterval = false;
 	_filterFan_startInterval(filterFan_settings.onInterval);

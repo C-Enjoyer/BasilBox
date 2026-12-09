@@ -69,6 +69,7 @@ typedef enum error_code
 	error_storage_ledLight_cannot_decode,		//ledLight line cannot be decoded
 	error_storage_rtc_cannot_decode,			//rtc line cannot be decoded
 
+	error_irrigator_invalid_index,				//invalid irrigator index
 
 	error_max
 }error_code_t;

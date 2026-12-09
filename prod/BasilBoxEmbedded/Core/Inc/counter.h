@@ -10,13 +10,14 @@ extern "C" {
 #include "stdbool.h"
 
 /* Exported types ------------------------------------------------------------*/
-typedef void(*counter_cb_t)(void);
+typedef void (*counter_cb_t)(void* pContext);
 
 typedef struct counter
 {
 	uint32_t value;
 	uint32_t maximum;
 	counter_cb_t callback;
+	void* context;
 	bool autoReload;
 } counter_t;
 
@@ -35,8 +36,9 @@ void counter_initialize(counter_t* pCounter) __attribute__((nonnull));
 	* Set the callback that is to be called once the counter reaches its maximum.
 	* @param pCounter Pointer to the counter to manipulate.
 	* @param cb Callback to set.
+	* @param context Context for the callback.
 	*/
-void counter_setCallback(counter_t* pCounter, counter_cb_t cb) __attribute__((nonnull));
+void counter_setCallback(counter_t* pCounter, counter_cb_t cb, void* context);
 
 /***
 	* Removes the callback that is set on the counter.
