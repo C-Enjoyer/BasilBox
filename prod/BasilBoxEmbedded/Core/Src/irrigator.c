@@ -187,5 +187,12 @@ uint32_t _irrigator_convertToMilliseconds(irrigator_index_t index, uint32_t mill
 
 void _irrigator_refreshSettings(void)
 {
+	if (storage_read(storage_irrigator, &irrigator_settings))
+	{
+		return;	//success
+	}
 
+	// cannot read file => replace settings with default settings
+	irrigator_settings = irrigator_defaultSettings;
+	storage_save(storage_irrigator, &irrigator_settings);
 }

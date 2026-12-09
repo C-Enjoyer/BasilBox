@@ -21,6 +21,7 @@ X(storage_error, "Errorlog.txt", FA_OPEN_APPEND | FA_WRITE) \
 X(storage_filterFan, "FilterFan.txt", FA_OPEN_ALWAYS | FA_WRITE) \
 X(storage_ledLight, "LedLight.txt", FA_OPEN_ALWAYS | FA_WRITE) \
 X(storage_rtc, "rtc.txt", FA_READ) \
+X(storage_irrigator, "Irrigator.txt", FA_OPEN_ALWAYS | FA_WRITE) \
 X(storage_type_max, "", FA_READ)
 
 #define X(type, filename, openFlags) type,
