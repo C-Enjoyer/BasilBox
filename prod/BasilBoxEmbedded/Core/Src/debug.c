@@ -12,7 +12,7 @@
 #include "led.h"
 #include "storage.h"
 
-#define DEBUG_BUTTON	// define this to handle the button in debug.c (could result in compile errors if callback is uses elsewhere)
+#define DEBUG_BUTTON	// define this to handle the button in debug.c (could result in compile errors if callback is used elsewhere)
 
 #ifdef DEBUG_BUTTON
 void _debug_handleButton(button_event_t event);

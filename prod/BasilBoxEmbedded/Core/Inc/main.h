@@ -72,6 +72,10 @@ void Error_Handler(void);
 #define USART_RX_GPIO_Port GPIOA
 #define LD2_Pin GPIO_PIN_5
 #define LD2_GPIO_Port GPIOA
+#define IRRIGATION_1_Pin GPIO_PIN_4
+#define IRRIGATION_1_GPIO_Port GPIOC
+#define IRRIGATION_2_Pin GPIO_PIN_5
+#define IRRIGATION_2_GPIO_Port GPIOC
 #define LED_LIGHT_PWM_Pin GPIO_PIN_7
 #define LED_LIGHT_PWM_GPIO_Port GPIOC
 #define TMS_Pin GPIO_PIN_13

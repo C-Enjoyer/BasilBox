@@ -9,6 +9,7 @@
 #include "error.h"
 #include "filter_fan.h"
 #include "led_light.h"
+#include "irrigator.h"
 #include "rtc.h"
 
 #include <string.h>
@@ -19,9 +20,11 @@ bool _storage_encodeLine(char* line, storage_type_t type, void *value);
 bool _storage_encodeError(char* line, storage_type_t type, void *value);
 bool _storage_encodeFilterFanSettings(char* line, storage_type_t type, void *value);
 bool _storage_encodeLedLightSettings(char* line, storage_type_t type, void *value);
+bool _storage_encodeIrrigatorSettings(char* line, storage_type_t type, void *value);
 bool _storage_decodeLine(char* line, storage_type_t type, void *value);
 bool _storage_decodeFilterFanSettings(char* line, storage_type_t type, void *value);
 bool _storage_decodeLedLightSettings(char* line, storage_type_t type, void *value);
+bool _storage_decodeIrrigatorSettings(char* line, storage_type_t type, void *value);
 bool _storage_decodeRtcSettings(char* line, storage_type_t type, void *value);
 char* _storage_getFormatString(const char* format);
 
@@ -166,6 +169,8 @@ bool _storage_encodeLine(char* line, storage_type_t type, void *value)
 		break;
 		case storage_ledLight: ret = _storage_encodeLedLightSettings(line, type, value);
 		break;
+		case storage_irrigator: ret = _storage_encodeIrrigatorSettings(line, type, value);
+		break;
 		default: ret = false;
 		break;
 	}
@@ -242,6 +247,30 @@ bool _storage_encodeLedLightSettings(char* line, storage_type_t type, void *valu
 	return true;
 }
 
+bool _storage_encodeIrrigatorSettings(char* line, storage_type_t type, void *value)
+{
+	irrigator_storageStruct_t settings = *(irrigator_storageStruct_t*) value;
+
+	int ret = snprintf(line, STORAGE_MAX_LINE_LEN + 1, _storage_getFormatString("%"PRIu32"%"PRIu32"%"PRIu32"%lf%"PRIu32"%"PRIu32"%"PRIu32"%lf"),
+			settings.settings[irrigator_1].milliliters,
+			settings.settings[irrigator_1].time,
+			settings.settings[irrigator_1].timeToFirst,
+			settings.settings[irrigator_1].flowLperS,
+			settings.settings[irrigator_2].milliliters,
+			settings.settings[irrigator_2].time,
+			settings.settings[irrigator_2].timeToFirst,
+			settings.settings[irrigator_2].flowLperS);
+
+	if(ret >= STORAGE_MAX_LINE_LEN + 1 || ret < 0)
+	{
+		error_handle(error_storage_irrigator_too_long_encode, error_soft);
+		return false;
+	}
+
+	return true;
+}
+
+
 bool _storage_decodeLine(char* line, storage_type_t type, void *value)
 {
 	bool ret = false;
@@ -251,6 +280,8 @@ bool _storage_decodeLine(char* line, storage_type_t type, void *value)
 		case storage_filterFan: ret = _storage_decodeFilterFanSettings(line, type, value);
 		break;
 		case storage_ledLight: ret = _storage_decodeLedLightSettings(line, type, value);
+		break;
+		case storage_irrigator: ret = _storage_decodeIrrigatorSettings(line, type, value);
 		break;
 		case storage_rtc: ret = _storage_decodeRtcSettings(line, type, value);
 		break;
@@ -295,6 +326,29 @@ bool _storage_decodeLedLightSettings(char* line, storage_type_t type, void *valu
 			!rtc_timeFromString(&(settings->offInterval.dayTime), storage_ts[1]))
 	{
 		error_handle(error_storage_ledLight_cannot_decode, error_soft);
+		return false;
+	}
+
+	return true;
+}
+
+bool _storage_decodeIrrigatorSettings(char* line, storage_type_t type, void *value)
+{
+	irrigator_storageStruct_t* settings = (irrigator_storageStruct_t*) value;
+
+	int ret = sscanf(line, _storage_getFormatString("%"PRIu32"%"PRIu32"%"PRIu32"%lf%"PRIu32"%"PRIu32"%"PRIu32"%lf"),
+			&(settings->settings[irrigator_1].milliliters),
+			&(settings->settings[irrigator_1].time),
+			&(settings->settings[irrigator_1].timeToFirst),
+			&(settings->settings[irrigator_1].flowLperS),
+			&(settings->settings[irrigator_2].milliliters),
+			&(settings->settings[irrigator_2].time),
+			&(settings->settings[irrigator_2].timeToFirst),
+			&(settings->settings[irrigator_2].flowLperS));
+
+	if(ret < 8) // 8 parameters to read
+	{
+		error_handle(error_storage_irrigator_cannot_decode, error_soft);
 		return false;
 	}
 

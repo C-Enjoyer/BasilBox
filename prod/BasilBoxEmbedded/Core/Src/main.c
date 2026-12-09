@@ -31,6 +31,7 @@
 #include "led.h"
 #include "filter_fan.h"
 #include "led_light.h"
+#include "irrigator.h"
 #include "com.h"
 #include "sd.h"
 #include "error.h"
@@ -74,6 +75,7 @@ void SystemClock_Config(void);
   */
 int main(void)
 {
+
   /* USER CODE BEGIN 1 */
 
   /* USER CODE END 1 */
@@ -113,6 +115,7 @@ int main(void)
     debug_init();
 	filterFan_init();
 	ledLight_init();
+	irrigator_init();
 
     led_blink(200, 800);
   /* USER CODE END 2 */
@@ -126,6 +129,7 @@ int main(void)
         debug_mainLoop();
 	    filterFan_mainLoop();
 	    ledLight_mainLoop();
+	    irrigator_mainLoop();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -194,8 +198,7 @@ void Error_Handler(void)
 	error_handle(error_main_errorHandle, error_hard);
   /* USER CODE END Error_Handler_Debug */
 }
-
-#ifdef  USE_FULL_ASSERT
+#ifdef USE_FULL_ASSERT
 /**
   * @brief  Reports the name of the source file and the source line number
   *         where the assert_param error has occurred.

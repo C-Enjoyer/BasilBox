@@ -6,13 +6,15 @@ void counter_initialize(counter_t* pCounter)
 {
 	pCounter->autoReload = false;
 	pCounter->callback = NULL;
+	pCounter->context = NULL;
 	pCounter->value = 0;
 	pCounter->maximum = 0;
 }
 
-void counter_setCallback(counter_t* pCounter, counter_cb_t cb)
+void counter_setCallback(counter_t* pCounter, counter_cb_t cb, void* context)
 {
 	pCounter->callback = cb;
+	pCounter->context = context;
 }
 
 void counter_clearCallback(counter_t* pCounter)
@@ -44,7 +46,7 @@ void counter_tick(counter_t* pCounter)
 	{
 		if (pCounter->callback != NULL)
 		{
-			pCounter->callback();
+			pCounter->callback(pCounter->context);
 		}
 
 		if (pCounter->autoReload)

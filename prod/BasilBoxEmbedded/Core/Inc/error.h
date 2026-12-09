@@ -65,10 +65,13 @@ typedef enum error_code
 	error_storage_error_too_long_encode,		//error line too long to encode
 	error_storage_filterFan_too_long_encode,	//filterFan line too long to encode
 	error_storage_ledLight_too_long_encode,		//ledLight line too long to encode
+	error_storage_irrigator_too_long_encode,	//irrigator line too long to encode
 	error_storage_filterFan_cannot_decode,		//filterFan line cannot be decoded
 	error_storage_ledLight_cannot_decode,		//ledLight line cannot be decoded
+	error_storage_irrigator_cannot_decode,		//irrigator line cannot be decoded
 	error_storage_rtc_cannot_decode,			//rtc line cannot be decoded
 
+	error_irrigator_invalid_index,				//invalid irrigator index
 
 	error_max
 }error_code_t;
